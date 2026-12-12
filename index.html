@@ -122,10 +122,11 @@
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
     h2 { margin: 9px 0 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 550; letter-spacing: -.055em; }
     .section-note { max-width: 330px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     .project-card {
       position: relative;
       display: block;
+      width: 75%;
       min-height: 250px;
       padding: 25px;
       border: 1px solid var(--line);
@@ -134,15 +135,21 @@
       color: inherit;
       transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
+    .project-card:nth-child(even) { justify-self: end; }
     .project-card:hover { transform: translateY(-3px); border-color: #f1b18b; box-shadow: 0 12px 24px rgba(116, 61, 26, .07); }
     .project-card:focus-visible { outline: 2px solid #b84300; outline-offset: 3px; }
     .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
     .project-card-preview .project-top { margin-bottom: 16px; }
-    .project-preview { display: block; width: 100%; height: 160px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; object-position: top; }
+    .project-preview { display: block; width: 100%; height: auto; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; object-fit: contain; }
+    .portfolio-preview-crop { height: auto; aspect-ratio: 1422 / 424; object-fit: cover; object-position: top; }
+    .project-gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-bottom: 16px; }
+    .project-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+    .animal-faces-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .animal-faces-gallery img { height: 230px; object-fit: contain; background: #fff; }
     .project-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #f5dccc; border-radius: 9px; background: #fff4ed; color: #b84300; font: .9rem var(--mono); }
     .project-index { color: #718696; font: .7rem var(--mono); }
     .project-card h3 { margin: 0 0 9px; font-size: 1.13rem; font-weight: 600; letter-spacing: -.025em; }
-    .project-card p { max-width: 440px; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .project-card p { max-width: none; width: 100%; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
     .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; color: #b84300; font-size: .78rem; font-weight: 650; }
     .project-link:hover, .project-link:focus-visible { color: #7f2e00; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
@@ -237,7 +244,7 @@
       .hero { padding-block: 68px 70px; }
       h1 { font-size: clamp(3.15rem, 15vw, 5rem); }
       .section-heading { align-items: flex-start; flex-direction: column; }
-      .project-grid { grid-template-columns: 1fr; }
+      .project-card { width: 100%; }
       .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .skill { min-height: 132px; }
       .skill img { width: 68px; height: 68px; }
@@ -278,7 +285,7 @@
       <div class="hero-copy">
         <div class="availability"><span class="status-dot" aria-hidden="true"></span> Fourth-year Computer Science student · UPEI</div>
         <h1>Matthew<br>Magnan<span>.</span></h1>
-        <p class="hero-description">I enjoy solving problems and building practical programming skills through coursework and independent learning. I am adaptable and committed to continuous growth and am seeking an entry-level technical or programming role where I can contribute and learn.</p>
+        <p class="hero-description">Motivated fourth-year Computer Science student seeking summer work and an entry-level technical or programming opportunity. Adaptable, dependable, and committed to continuous learning and developing practical skills on the job.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="button button-secondary" href="#contact">Let's connect <span class="arrow" aria-hidden="true">↗</span></a>
@@ -306,33 +313,42 @@
           </div>
         </div>
         <div class="project-grid">
-          <a class="project-card" data-reveal href="https://github.com/Matt-mgn/urban-growth" target="_blank" rel="noopener noreferrer" aria-label="View Urban Growth Project on GitHub">
+          <a class="project-card project-card-preview" data-reveal href="https://github.com/Matt-mgn/urban-growth" target="_blank" rel="noopener noreferrer" aria-label="View Urban Growth Project on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">01</span><span class="project-index">PROJECT / 01</span></div>
+            <img class="project-preview" src="images/urban-growth.png" alt="Maps showing built-up urban area growing from 23% in 1935 to 56% in 2000" width="1247" height="380" loading="lazy">
             <h3>Urban Growth Project</h3>
-            <p>A project exploring how urban areas grow and change over time.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter Notebook</span></div>
+            <p>In a three-person team for MCS-3950 Computer Vision, I measured farmland loss to development in Charlottetown and Cornwall, PEI, using aerial photos from 1935 to 2020. We built a Python and PyTorch pipeline using OpenCV to clean images, about 2,300 hand-labelled tiles, and a convolutional neural network (CNN) that reached 83% accuracy, which we compared with a scikit-learn random forest. Using error-adjusted area estimates and 95% confidence intervals, we found 1,532 ± 213 hectares of farmland converted, with the fastest conversion between 1968 and 2000.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Jupyter Notebook</span><span class="tag">Computer Vision</span></div>
             <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
           </a>
-          <a class="project-card" data-reveal href="https://github.com/Matt-mgn/mcq-solver" target="_blank" rel="noopener noreferrer" aria-label="View Multiple Choice Question Solver on GitHub">
+          <a class="project-card project-card-preview" data-reveal href="https://github.com/Matt-mgn/animal-faces" target="_blank" rel="noopener noreferrer" aria-label="View Animal Faces on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">02</span><span class="project-index">PROJECT / 02</span></div>
-            <h3>Multiple Choice Question Solver</h3>
-            <p>A tool designed to solve multiple-choice questions.</p>
-            <div class="tags"><span class="tag">Python</span></div>
+            <div class="project-gallery animal-faces-gallery" aria-label="Animal Faces PCA examples">
+              <img src="images/animal-faces-animals.png" alt="Animal face images reconstructed with different PCA component counts" width="927" height="507" loading="lazy">
+              <img src="images/animal-faces-graph.png" alt="Animal faces plotted in the first two PCA dimensions" width="796" height="677" loading="lazy">
+            </div>
+            <h3>Animal Faces</h3>
+            <p>As an assignment for MCS-3950 Computer Vision, I implemented Principal Component Analysis (PCA) from scratch in Python and NumPy using singular value decomposition (SVD), and validated it against scikit-learn. I applied it to 1,500 animal face images to create an “eigenfaces” model, selected components using explained variance, PSNR and storage cost, and used reconstruction error for outlier detection. I also compared nearest-neighbour retrieval in pixel space and PCA space under noise, blur, shifts and occlusion.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">PCA</span><span class="tag">Computer Vision</span></div>
             <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
           </a>
           <a class="project-card project-card-preview" data-reveal href="https://github.com/Matt-mgn/github-portfolio" target="_blank" rel="noopener noreferrer" aria-label="View Website Portfolio on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">03</span><span class="project-index">PROJECT / 03</span></div>
-            <img class="project-preview" src="images/portfolio-preview.png" alt="" width="1422" height="653" loading="lazy">
+            <img class="project-preview portfolio-preview-crop" src="images/portfolio-preview.png" alt="Preview of the website portfolio" width="1422" height="653" loading="lazy">
             <h3>Website Portfolio</h3>
-            <p>A personal website presenting my projects, skills, and experience.</p>
+            <p>This project is my personal portfolio website, built with HTML, CSS and JavaScript to showcase my projects, technical skills, experience and background. I designed it with a responsive layout and interactive details to make it easy to explore my work and get in touch.</p>
             <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
             <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
           </a>
           <a class="project-card" data-reveal href="https://github.com/Matt-mgn/image-to-ascii" target="_blank" rel="noopener noreferrer" aria-label="View Image-to-ASCII on GitHub">
             <div class="project-top"><span class="project-icon" aria-hidden="true">04</span><span class="project-index">PROJECT / 04</span></div>
+            <div class="project-gallery" aria-label="Image-to-ASCII examples">
+              <img src="images/image-to-ascii-linux.png" alt="Linux terminal displaying image-to-ASCII output" width="758" height="840" loading="lazy">
+              <img src="images/image-to-ascii-panthers.png" alt="Florida Panthers image converted to ASCII art in a terminal" width="1120" height="625" loading="lazy">
+            </div>
             <h3>Image-to-ASCII</h3>
-            <p>A Python program that converts images into ASCII art.</p>
-            <div class="tags"><span class="tag">Python</span></div>
+            <p>One of my first coding projects was a Python tool that converts images into ASCII art, built by following a YouTube tutorial. It uses Pillow to resize images while preserving their proportions for terminal characters, converts them to grayscale, and maps each pixel's brightness to a character. The program accepts command-line input, prints the result in the terminal, and saves the art to a text file.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pillow</span></div>
             <span class="project-link" aria-hidden="true">View on GitHub <span>↗</span></span>
           </a>
         </div>
