@@ -2,7 +2,7 @@
 
 My personal portfolio site. It shows my projects, programming skills, work experience and background. I'm a fourth-year Computer Science student at UPEI looking for summer and entry-level technical roles.
 
-**Live site:** https://matt-mgn.github.io/github-portfolio/
+**Live site:** https://matt-mgn.github.io/
 
 ![Preview of the portfolio website](images/portfolio-preview.png)
 
